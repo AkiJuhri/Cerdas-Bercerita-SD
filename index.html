@@ -130,26 +130,55 @@
       </ul>
     </section>
 
-    <section>
-      <h2>🧠 Ayo Memahami Cerita!</h2>
-      <p><b>1. Ke mana Rani dan teman-temannya pergi?</b></p>
-      <button onclick="lihatJawaban(1)">Lihat jawaban</button>
-      <div class="jawaban" id="jawaban1">
-        Mereka pergi ke kebun sekolah.
-      </div>
+    
+function periksaLatihan() {
+  const kunci = {
+    soal1: "B",
+    soal2: "A",
+    soal3: "C"
+  };
 
-      <p><b>2. Apa yang dilakukan Rani?</b></p>
-      <button onclick="lihatJawaban(2)">Lihat jawaban</button>
-      <div class="jawaban" id="jawaban2">
-        Rani mengambil penyiram air.
-      </div>
+  let nilai = 0;
+  let sudahMenjawab = 0;
 
-      <p><b>3. Mengapa mereka senang?</b></p>
-      <button onclick="lihatJawaban(3)">Lihat jawaban</button>
-      <div class="jawaban" id="jawaban3">
-        Karena mereka berhasil merawat kebun sekolah bersama.
-      </div>
-    </section>
+  for (const soal in kunci) {
+    const pilihan = document.querySelector(
+      'input[name="' + soal + '"]:checked'
+    );
+
+    if (pilihan) {
+      sudahMenjawab++;
+      if (pilihan.value === kunci[soal]) {
+        nilai++;
+      }
+    }
+  }
+
+  const hasil = document.getElementById("hasilLatihan");
+
+  if (sudahMenjawab < 3) {
+    hasil.innerHTML =
+      "<p>Silakan jawab semua pertanyaan terlebih dahulu.</p>";
+    return;
+  }
+
+  hasil.innerHTML =
+    "<h3>Hasil Latihan</h3>" +
+    "<p>Jawaban benar: " + nilai + " dari 3 soal.</p>" +
+    "<p>Nilai: " + Math.round(nilai / 3 * 100) + "</p>" +
+    "<p>" + (nilai === 3
+      ? "Hebat! Semua jawaban benar!"
+      : "Terus berlatih. Ayo baca cerita sekali lagi!") +
+    "</p>";
+}
+
+function ulangLatihan() {
+  document.querySelectorAll(
+    '#latihan input[type="radio"]'
+  ).forEach(input => input.checked = false);
+
+  document.getElementById("hasilLatihan").innerHTML = "";
+}
 
     <section>
       <h2>🎤 Ayo Bercerita!</h2>
