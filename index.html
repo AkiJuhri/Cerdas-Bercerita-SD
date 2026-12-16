@@ -2,37 +2,190 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Cerdas Bercerita SD</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CERDAS BERCERITA SD</title>
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f0f8ee;
+      color: #263629;
+      line-height: 1.7;
+    }
+
+    header {
+      background: #247a50;
+      color: white;
+      text-align: center;
+      padding: 28px 16px;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 30px;
+    }
+
+    header p { margin-bottom: 0; }
+
+    main {
+      max-width: 760px;
+      margin: auto;
+      padding: 16px;
+    }
+
+    section {
+      background: white;
+      padding: 20px;
+      margin: 16px 0;
+      border-radius: 16px;
+      box-shadow: 0 2px 8px #00000012;
+    }
+
+    h2 { color: #247a50; }
+
+    .cerita {
+      font-size: 20px;
+    }
+
+    button {
+      border: 0;
+      border-radius: 10px;
+      padding: 12px 16px;
+      margin: 4px;
+      background: #247a50;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    button:focus, button:hover {
+      outline: 3px solid #f3c969;
+    }
+
+    .jawaban {
+      display: none;
+      background: #e8f5e9;
+      padding: 12px;
+      border-radius: 8px;
+      margin-top: 10px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 22px;
+      color: #53675a;
+    }
+  </style>
 </head>
+
 <body>
+  <header>
+    <h1>🌱 CERDAS BERCERITA</h1>
+    <p>Belajar membaca, memahami, dan bercerita bersama!</p>
+  </header>
 
-    <h1>SELAMAT DATANG DI CERDAS BERCERITA</h1>
+  <main>
+    <section>
+      <h2>📚 Selamat Datang!</h2>
+      <p>
+        Ayo membaca cerita bersama guru.
+        Bacalah perlahan, temukan kata baru,
+        dan ceritakan kembali pengalamanmu.
+      </p>
+      <button onclick="document.getElementById('cerita').scrollIntoView({behavior:'smooth'})">
+        Mulai Membaca
+      </button>
+    </section>
 
-    <h2>Petualangan di Kebun Sekolah</h2>
+    <section id="cerita">
+      <h2>🌳 Petualangan di Kebun Sekolah</h2>
+      <p class="cerita" id="teksCerita">
+        Pagi itu, Rani dan teman-temannya pergi ke kebun sekolah.
+        Mereka melihat tanaman cabai, tomat, dan bunga.
+        <br><br>
+        Bu Guru mengajak mereka menyiram tanaman.
+        Rani mengambil penyiram air, sedangkan Budi membersihkan
+        daun-daun kering.
+        <br><br>
+        Mereka bekerja bersama dengan gembira.
+        Beberapa hari kemudian, tanaman terlihat semakin segar.
+        Rani dan teman-temannya senang karena telah merawat kebun sekolah.
+      </p>
+      <p>Ukuran huruf:</p>
+      <button onclick="ubahHuruf(2)">A+</button>
+      <button onclick="ubahHuruf(-2)">A−</button>
+      <button onclick="ubahHuruf(0)">Atur ulang</button>
+    </section>
 
-    <p>
-        Pagi itu, Budi dan Siti pergi ke kebun sekolah.
-        Mereka melihat bunga berwarna merah.
-        Ada kupu-kupu terbang di atas bunga.
-    </p>
+    <section>
+      <h2>💡 Kosakata Baru</h2>
+      <ul>
+        <li><b>Kebun:</b> tempat menanam berbagai tumbuhan.</li>
+        <li><b>Menyiram:</b> memberi air pada tanaman.</li>
+        <li><b>Merawat:</b> menjaga agar tetap baik.</li>
+        <li><b>Segar:</b> tampak sehat dan tidak layu.</li>
+      </ul>
+    </section>
 
-    <p>
-        Budi menyiram tanaman.
-        Siti membersihkan daun kering.
-        Mereka senang merawat kebun sekolah.
-    </p>
+    <section>
+      <h2>🧠 Ayo Memahami Cerita!</h2>
+      <p><b>1. Ke mana Rani dan teman-temannya pergi?</b></p>
+      <button onclick="lihatJawaban(1)">Lihat jawaban</button>
+      <div class="jawaban" id="jawaban1">
+        Mereka pergi ke kebun sekolah.
+      </div>
 
-    <h2>Pertanyaan</h2>
+      <p><b>2. Apa yang dilakukan Rani?</b></p>
+      <button onclick="lihatJawaban(2)">Lihat jawaban</button>
+      <div class="jawaban" id="jawaban2">
+        Rani mengambil penyiram air.
+      </div>
 
-    <ol>
-        <li>Siapa yang pergi ke kebun sekolah?</li>
-        <li>Apa yang dilihat Budi dan Siti?</li>
-        <li>Apa yang dilakukan Budi?</li>
-    </ol>
+      <p><b>3. Mengapa mereka senang?</b></p>
+      <button onclick="lihatJawaban(3)">Lihat jawaban</button>
+      <div class="jawaban" id="jawaban3">
+        Karena mereka berhasil merawat kebun sekolah bersama.
+      </div>
+    </section>
 
-    <p>Rajin membaca, cerdas bercerita!</p>
+    <section>
+      <h2>🎤 Ayo Bercerita!</h2>
+      <p>
+        Coba ceritakan kembali isi bacaan dengan bahasamu sendiri.
+        Apa yang kamu lakukan jika memiliki kebun di sekolah?
+      </p>
+      <p><b>Pesan cerita:</b> Bekerja sama dan merawat tanaman
+        membuat lingkungan menjadi lebih baik.</p>
+    </section>
+  </main>
 
+  <footer>
+    <p>© 2026 CERDAS BERCERITA SD</p>
+    <p>Belajar bersama, tumbuh bersama 🌱</p>
+  </footer>
+
+  <script>
+    let ukuranHuruf = 20;
+
+    function ubahHuruf(perubahan) {
+      if (perubahan === 0) {
+        ukuranHuruf = 20;
+      } else {
+        ukuranHuruf = Math.min(30, Math.max(16,
+          ukuranHuruf + perubahan));
+      }
+      document.getElementById("teksCerita").style.fontSize =
+        ukuranHuruf + "px";
+    }
+
+    function lihatJawaban(nomor) {
+      const elemen = document.getElementById("jawaban" + nomor);
+      elemen.style.display =
+        elemen.style.display === "block" ? "none" : "block";
+    }
+  </script>
 </body>
 </html>
