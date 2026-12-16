@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -61,16 +60,40 @@
       cursor: pointer;
     }
 
+    button.sekunder {
+      background: #53675a;
+    }
+
     button:focus, button:hover {
       outline: 3px solid #f3c969;
     }
 
-    .jawaban {
-      display: none;
-      background: #e8f5e9;
-      padding: 12px;
+    .soal {
+      margin-bottom: 18px;
+    }
+
+    .soal p {
+      font-weight: bold;
+      margin-bottom: 6px;
+    }
+
+    .soal label {
+      display: block;
+      padding: 6px 10px;
       border-radius: 8px;
-      margin-top: 10px;
+      cursor: pointer;
+    }
+
+    .soal label:hover {
+      background: #f0f8ee;
+    }
+
+    #hasilLatihan:not(:empty) {
+      background: #e8f5e9;
+      padding: 14px 16px;
+      border-radius: 10px;
+      margin-top: 14px;
+      border-left: 5px solid #247a50;
     }
 
     footer {
@@ -129,57 +152,36 @@
         <li><b>Segar:</b> tampak sehat dan tidak layu.</li>
       </ul>
     </section>
-<script>
-    
-function periksaLatihan() {
-  const kunci = {
-    soal1: "B",
-    soal2: "A",
-    soal3: "C"
-  };
 
-  let nilai = 0;
-  let sudahMenjawab = 0;
+    <section id="latihan">
+      <h2>📝 Ayo Berlatih!</h2>
 
-  for (const soal in kunci) {
-    const pilihan = document.querySelector(
-      'input[name="' + soal + '"]:checked'
-    );
+      <div class="soal">
+        <p>1. Ke mana Rani dan teman-temannya pergi pada pagi hari?</p>
+        <label><input type="radio" name="soal1" value="A"> A. Ke perpustakaan</label>
+        <label><input type="radio" name="soal1" value="B"> B. Ke kebun sekolah</label>
+        <label><input type="radio" name="soal1" value="C"> C. Ke lapangan olahraga</label>
+      </div>
 
-    if (pilihan) {
-      sudahMenjawab++;
-      if (pilihan.value === kunci[soal]) {
-        nilai++;
-      }
-    }
-  }
+      <div class="soal">
+        <p>2. Apa yang dilakukan Budi di kebun sekolah?</p>
+        <label><input type="radio" name="soal2" value="A"> A. Membersihkan daun-daun kering</label>
+        <label><input type="radio" name="soal2" value="B"> B. Memetik bunga mawar</label>
+        <label><input type="radio" name="soal2" value="C"> C. Menyiram tanaman dengan selang</label>
+      </div>
 
-  const hasil = document.getElementById("hasilLatihan");
+      <div class="soal">
+        <p>3. Bagaimana keadaan tanaman setelah dirawat beberapa hari?</p>
+        <label><input type="radio" name="soal3" value="A"> A. Layu dan kering</label>
+        <label><input type="radio" name="soal3" value="B"> B. Berubah menjadi kuning</label>
+        <label><input type="radio" name="soal3" value="C"> C. Terlihat semakin segar</label>
+      </div>
 
-  if (sudahMenjawab < 3) {
-    hasil.innerHTML =
-      "<p>Silakan jawab semua pertanyaan terlebih dahulu.</p>";
-    return;
-  }
+      <button onclick="periksaLatihan()">Periksa Jawaban</button>
+      <button class="sekunder" onclick="ulangLatihan()">Ulangi</button>
 
-  hasil.innerHTML =
-    "<h3>Hasil Latihan</h3>" +
-    "<p>Jawaban benar: " + nilai + " dari 3 soal.</p>" +
-    "<p>Nilai: " + Math.round(nilai / 3 * 100) + "</p>" +
-    "<p>" + (nilai === 3
-      ? "Hebat! Semua jawaban benar!"
-      : "Terus berlatih. Ayo baca cerita sekali lagi!") +
-    "</p>";
-}
-
-function ulangLatihan() {
-  document.querySelectorAll(
-    '#latihan input[type="radio"]'
-  ).forEach(input => input.checked = false);
-
-  document.getElementById("hasilLatihan").innerHTML = "";
-}
-  </script>
+      <div id="hasilLatihan"></div>
+    </section>
 
     <section>
       <h2>🎤 Ayo Bercerita!</h2>
@@ -204,17 +206,54 @@ function ulangLatihan() {
       if (perubahan === 0) {
         ukuranHuruf = 20;
       } else {
-        ukuranHuruf = Math.min(30, Math.max(16,
-          ukuranHuruf + perubahan));
+        ukuranHuruf = Math.min(30, Math.max(16, ukuranHuruf + perubahan));
       }
-      document.getElementById("teksCerita").style.fontSize =
-        ukuranHuruf + "px";
+      document.getElementById("teksCerita").style.fontSize = ukuranHuruf + "px";
     }
 
-    function lihatJawaban(nomor) {
-      const elemen = document.getElementById("jawaban" + nomor);
-      elemen.style.display =
-        elemen.style.display === "block" ? "none" : "block";
+    function periksaLatihan() {
+      const kunci = {
+        soal1: "B",
+        soal2: "A",
+        soal3: "C"
+      };
+
+      let nilai = 0;
+      let sudahMenjawab = 0;
+
+      for (const soal in kunci) {
+        const pilihan = document.querySelector('input[name="' + soal + '"]:checked');
+
+        if (pilihan) {
+          sudahMenjawab++;
+          if (pilihan.value === kunci[soal]) {
+            nilai++;
+          }
+        }
+      }
+
+      const hasil = document.getElementById("hasilLatihan");
+
+      if (sudahMenjawab < 3) {
+        hasil.innerHTML = "<p>Silakan jawab semua pertanyaan terlebih dahulu.</p>";
+        return;
+      }
+
+      hasil.innerHTML =
+        "<h3>Hasil Latihan</h3>" +
+        "<p>Jawaban benar: " + nilai + " dari 3 soal.</p>" +
+        "<p>Nilai: " + Math.round(nilai / 3 * 100) + "</p>" +
+        "<p>" + (nilai === 3
+          ? "Hebat! Semua jawaban benar!"
+          : "Terus berlatih. Ayo baca cerita sekali lagi!") +
+        "</p>";
+    }
+
+    function ulangLatihan() {
+      document.querySelectorAll('#latihan input[type="radio"]')
+        .forEach(input => input.checked = false);
+
+      document.getElementById("hasilLatihan").innerHTML = "";
     }
   </script>
 </body>
